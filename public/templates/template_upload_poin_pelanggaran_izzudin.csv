@@ -1,0 +1,5 @@
+"NIS Siswa","Nama Pelanggaran / Catatan Ketertiban","Poin Pelanggaran","Tanggal (YYYY-MM-DD)","Keterangan Tambahan"
+2026001,"Terlambat Masuk Jam Pertama",10,2026-11-14,"Terlambat lebih dari 15 menit"
+2026002,"Seragam Tidak Sesuai Aturan Sekolah",10,2026-11-14,"Tidak memakai atribut lengkap"
+2026005,"Tidak Mengikuti Shalat Berjamaah",15,2026-11-14,"Berada di kelas saat jam shalat berjamaah"
+2026004,"Meninggalkan Kelas Tanpa Izin Guru",15,2026-11-14,"Saat jam pelajaran berlangsung"
