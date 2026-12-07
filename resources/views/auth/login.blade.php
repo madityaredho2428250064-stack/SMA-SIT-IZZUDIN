@@ -39,7 +39,7 @@
                             name="login_id"
                             id="login_id"
                             value="{{ old('login_id') }}"
-                            placeholder="Contoh: admin, guru1, atau 2026001"
+                            placeholder="Contoh: admin, guru1, atau 20260101"
                             class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border {{ $errors->has('login_id') ? 'border-red-400 ring-2 ring-red-100' : 'border-slate-300' }} rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 focus:outline-none transition-all"
                             required autofocus
                         >
@@ -122,12 +122,12 @@
                     </button>
                     <button
                         type="button"
-                        onclick="setDemo('2026001', 'password')"
+                        onclick="setDemo('20260101', 'password')"
                         class="p-2.5 rounded-xl bg-green-50 hover:bg-green-100 border border-green-200 text-center transition-all group"
                     >
                         <i class="fa-solid fa-graduation-cap text-green-600 text-sm mb-1 block"></i>
                         <span class="block text-xs font-bold text-green-900">Siswa</span>
-                        <span class="text-[10px] text-green-700">2026001</span>
+                        <span class="text-[10px] text-green-700">20260101</span>
                     </button>
                 </div>
             </div>

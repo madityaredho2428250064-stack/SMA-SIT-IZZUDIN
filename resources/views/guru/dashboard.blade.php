@@ -106,6 +106,66 @@
     </div>
 
     {{-- ════════════════════════════════════════
+         AKSES KELAS & UPLOAD EXCEL PER KELAS
+    ════════════════════════════════════════ --}}
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-card p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-base">
+                    <i class="fa-solid fa-school"></i>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-slate-800">Daftar Kelas (Dari Data Admin)</h2>
+                    <p class="text-[11px] text-slate-400">Pilih kelas untuk mengunduh template Excel (sudah terisi nama siswa) lalu unggah poin Prestasi &amp; Pelanggaran.</p>
+                </div>
+            </div>
+            <a href="{{ route('guru.upload.index') }}"
+               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all shadow-sm self-start sm:self-auto">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Upload Excel Poin
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            @forelse($schoolClasses as $sc)
+                <div class="border border-slate-200 hover:border-emerald-500 rounded-xl p-4 bg-slate-50/50 hover:bg-emerald-50/20 transition flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="text-sm font-black text-emerald-950">{{ $sc->name }}</h3>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold shrink-0">
+                                {{ $sc->students_count }} Siswa
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-1 line-clamp-1" title="{{ $sc->homeroom_teacher }}">
+                            <i class="fa-solid fa-user-tie text-[10px] text-slate-400 mr-1"></i>
+                            {{ $sc->homeroom_teacher ?: 'Wali kelas belum diisi' }}
+                        </p>
+                    </div>
+                    <div class="pt-2.5 border-t border-slate-200/70 flex flex-wrap items-center gap-1.5">
+                        <a href="{{ route('guru.template.download', ['class' => $sc->name]) }}"
+                           class="flex-1 py-1.5 px-2.5 rounded-lg bg-white hover:bg-amber-50 border border-amber-300 text-amber-900 font-bold text-[11px] text-center transition flex items-center justify-center gap-1"
+                           title="Download file Excel berisi daftar siswa kelas {{ $sc->name }}">
+                            <i class="fa-solid fa-download text-[10px]"></i> Template
+                        </a>
+                        <a href="{{ route('guru.upload.index', ['class' => $sc->name]) }}"
+                           class="flex-1 py-1.5 px-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px] text-center transition flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-file-excel text-[10px]"></i> Upload Poin
+                        </a>
+                        <a href="{{ route('guru.points.index', ['class' => $sc->name]) }}"
+                           class="py-1.5 px-2.5 rounded-lg bg-slate-200/70 hover:bg-slate-800 hover:text-white text-slate-700 font-bold text-[11px] transition flex items-center justify-center"
+                           title="Lihat siswa & riwayat poin kelas {{ $sc->name }}">
+                            <i class="fa-solid fa-eye text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            @empty
+                <div class="col-span-full py-8 text-center text-xs text-slate-400">
+                    Belum ada kelas yang ditambahkan oleh Admin.
+                </div>
+            @endforelse
+        </div>
+    </div>
+
+    {{-- ════════════════════════════════════════
          UPLOAD EXCEL BANNER
     ════════════════════════════════════════ --}}
     <div class="rounded-2xl border border-yellow-200 overflow-hidden"
@@ -116,14 +176,14 @@
                     <i class="fa-solid fa-file-excel font-black"></i>
                 </div>
                 <div>
-                    <h3 class="font-bold text-yellow-900 text-sm">Unggah Poin Siswa Sekaligus via File Excel</h3>
+                    <h3 class="font-bold text-yellow-900 text-sm">Unggah Poin Siswa Sekaligus via File Excel (Prestasi &amp; Pelanggaran)</h3>
                     <p class="text-xs text-yellow-700 mt-0.5">
-                        Siapkan file Excel sesuai template, lalu upload. Sistem otomatis mendistribusikan poin ke tiap siswa.
+                        Download template kelas, isi kolom Poin Prestasi atau Poin Pelanggaran sesuai kebutuhan, lalu upload.
                     </p>
                 </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <a href="{{ route('guru.template.download', ['type' => 'prestasi']) }}"
+                <a href="{{ route('guru.template.download') }}"
                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-yellow-50 text-yellow-900 border border-yellow-300 text-xs font-bold transition-all shadow-sm">
                     <i class="fa-solid fa-download"></i> Template Excel
                 </a>

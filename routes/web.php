@@ -47,23 +47,26 @@ Route::middleware(['auth', 'role:guru'])->prefix('guru')->name('guru.')->group(f
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
 
-    // Manajemen Siswa
+    // Manajemen Kelas & Siswa
+    Route::post('/classes', [AdminController::class, 'storeClass'])->name('classes.store');
+    Route::delete('/classes/{schoolClass}', [AdminController::class, 'destroyClass'])->name('classes.destroy');
+
     Route::get('/students', [AdminController::class, 'studentsIndex'])->name('students.index');
     Route::post('/students', [AdminController::class, 'storeStudent'])->name('students.store');
+    Route::post('/students/import', [AdminController::class, 'importStudents'])->name('students.import');
+    Route::get('/students/template', [AdminController::class, 'downloadStudentTemplate'])->name('students.template');
+    Route::get('/students/credentials', [AdminController::class, 'exportStudentCredentials'])->name('students.credentials');
     Route::put('/students/{student}', [AdminController::class, 'updateStudent'])->name('students.update');
     Route::delete('/students/{student}', [AdminController::class, 'destroyStudent'])->name('students.destroy');
 
     // Manajemen Guru
     Route::get('/teachers', [AdminController::class, 'teachersIndex'])->name('teachers.index');
     Route::post('/teachers', [AdminController::class, 'storeTeacher'])->name('teachers.store');
+    Route::post('/teachers/import', [AdminController::class, 'importTeachers'])->name('teachers.import');
+    Route::get('/teachers/template', [AdminController::class, 'downloadTeacherTemplate'])->name('teachers.template');
+    Route::get('/teachers/credentials', [AdminController::class, 'exportTeacherCredentials'])->name('teachers.credentials');
     Route::put('/teachers/{teacher}', [AdminController::class, 'updateTeacher'])->name('teachers.update');
     Route::delete('/teachers/{teacher}', [AdminController::class, 'destroyTeacher'])->name('teachers.destroy');
-
-    // Master Kategori
-    Route::get('/categories', [AdminController::class, 'categoriesIndex'])->name('categories.index');
-    Route::post('/categories', [AdminController::class, 'storeCategory'])->name('categories.store');
-    Route::put('/categories/{category}', [AdminController::class, 'updateCategory'])->name('categories.update');
-    Route::delete('/categories/{category}', [AdminController::class, 'destroyCategory'])->name('categories.destroy');
 
     // Export Laporan Excel
     Route::get('/export', [AdminController::class, 'exportReport'])->name('export');

@@ -3,7 +3,7 @@
 @section('title', 'Upload Poin via Excel')
 
 @section('content')
-<div class="max-w-4xl mx-auto space-y-6">
+<div class="max-w-5xl mx-auto space-y-6">
 
     <!-- Tombol Kembali -->
     <div>
@@ -14,50 +14,44 @@
 
     <!-- Header Box -->
     <div class="bg-gradient-to-r from-emerald-800 to-teal-800 rounded-2xl p-6 text-white shadow-md">
-        <div class="flex items-center gap-3 mb-2">
-            <div class="w-10 h-10 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center text-xl font-bold shadow-sm">
+        <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center text-xl font-bold shadow-sm shrink-0">
                 <i class="fa-solid fa-file-excel"></i>
             </div>
             <div>
-                <h1 class="text-xl md:text-2xl font-black">Upload Poin Prestasi & Pelanggaran via Excel</h1>
-                <p class="text-xs text-emerald-100">Cukup siapkan file Excel (.xlsx atau .csv), upload, dan sistem akan langsung memasukkan data.</p>
+                <h1 class="text-xl md:text-2xl font-black">Upload Poin Prestasi &amp; Pelanggaran via Excel</h1>
+                <p class="text-xs text-emerald-100 mt-0.5">
+                    Satu file Excel sudah mencakup kolom <strong>Poin Prestasi</strong> dan <strong>Poin Pelanggaran</strong> sekaligus. Cukup isi angka pada kolom yang sesuai, sisanya biarkan kosong!
+                </p>
             </div>
         </div>
     </div>
 
-    <!-- Grid: Form Upload & Petunjuk Format -->
+    <!-- Grid: Form Upload & Panduan Template -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
         <!-- Form Upload (2 Kolom) -->
         <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-5">
             <h2 class="font-bold text-base text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2">
-                <i class="fa-solid fa-cloud-arrow-up text-emerald-600"></i> Form Unggah File
+                <i class="fa-solid fa-cloud-arrow-up text-emerald-600"></i> Form Unggah File Excel
             </h2>
 
             <form action="{{ route('guru.upload.process') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
                 @csrf
 
-                <!-- Pilihan Tipe: Prestasi atau Pelanggaran -->
+                <!-- Pilih Kelas Default (Opsional) -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                        Pilih Jenis Poin yang Diupload <span class="text-red-500">*</span>
+                    <label for="default_class" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Kelas Sasaran (Opsional jika kolom Kelas sudah ada di Excel)
                     </label>
-                    <div class="grid grid-cols-2 gap-3">
-                        <label class="cursor-pointer border-2 border-emerald-500 bg-emerald-50/60 rounded-xl p-3 flex items-center gap-3 transition" id="label-prestasi">
-                            <input type="radio" name="type" value="prestasi" checked class="text-emerald-600 focus:ring-emerald-500">
-                            <div>
-                                <span class="block text-xs font-bold text-emerald-950">Poin Prestasi</span>
-                                <span class="text-[11px] text-slate-500">Juara lomba, tahfidz, teladan</span>
-                            </div>
-                        </label>
-                        <label class="cursor-pointer border-2 border-slate-200 rounded-xl p-3 flex items-center gap-3 transition hover:bg-slate-50" id="label-pelanggaran">
-                            <input type="radio" name="type" value="pelanggaran" class="text-rose-600 focus:ring-rose-500">
-                            <div>
-                                <span class="block text-xs font-bold text-slate-800">Poin Pelanggaran</span>
-                                <span class="text-[11px] text-slate-500">Terlambat, seragam, kedisiplinan</span>
-                            </div>
-                        </label>
-                    </div>
+                    <select name="default_class" id="default_class" class="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="">-- Deteksi Otomatis dari Kolom Kelas di Excel --</option>
+                        @foreach($schoolClasses as $sc)
+                            <option value="{{ $sc->name }}" {{ $selectedClass === $sc->name ? 'selected' : '' }}>
+                                {{ $sc->name }} ({{ $sc->students_count }} Siswa)
+                            </option>
+                        @endforeach
+                    </select>
                 </div>
 
                 <!-- Input File Excel with Drag & Drop -->
@@ -68,7 +62,7 @@
                     
                     <div 
                         id="dropzone" 
-                        class="relative border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-6 text-center bg-slate-50 hover:bg-emerald-50/30 transition-all cursor-pointer group"
+                        class="relative border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-7 text-center bg-slate-50 hover:bg-emerald-50/30 transition-all cursor-pointer group"
                     >
                         <input 
                             type="file" 
@@ -79,7 +73,7 @@
                             class="hidden"
                         >
 
-                        <!-- State Idle: Belum ada file -->
+                        <!-- State Idle -->
                         <div id="dropzone-idle" class="space-y-3 pointer-events-none">
                             <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100/90 text-emerald-700 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform shadow-sm">
                                 <i class="fa-solid fa-file-excel"></i>
@@ -95,7 +89,7 @@
                             </p>
                         </div>
 
-                        <!-- State Terpilih: Menampilkan Nama File -->
+                        <!-- State Terpilih -->
                         <div id="dropzone-file-info" class="hidden text-left bg-white border border-emerald-300 rounded-xl p-4 shadow-sm">
                             <div class="flex items-center justify-between gap-3">
                                 <div class="flex items-center gap-3 min-w-0">
@@ -118,7 +112,7 @@
                             </div>
                         </div>
 
-                        <!-- Feedback Visual saat Drag Over -->
+                        <!-- Overlay Drag Over -->
                         <div id="dropzone-overlay" class="hidden absolute inset-0 bg-emerald-700/95 rounded-2xl flex flex-col items-center justify-center text-white backdrop-blur-xs transition pointer-events-none z-10">
                             <i class="fa-solid fa-cloud-arrow-down text-4xl animate-bounce mb-2 text-amber-300"></i>
                             <p class="font-black text-sm">Lepaskan File di Sini</p>
@@ -126,7 +120,6 @@
                         </div>
                     </div>
 
-                    <!-- Notifikasi Error Validasi Format Drag Drop -->
                     <p id="drag-error" class="hidden text-xs text-rose-600 mt-2 font-semibold">
                         <i class="fa-solid fa-triangle-exclamation mr-1"></i> Format file tidak didukung! Harap masukkan file berekstensi .xlsx atau .csv.
                     </p>
@@ -138,7 +131,7 @@
 
                 <!-- Tombol Submit -->
                 <div class="pt-2">
-                    <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
+                    <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                         <span>Mulai Proses Impor Excel</span>
                     </button>
@@ -146,49 +139,52 @@
             </form>
         </div>
 
-        <!-- Download Template & Panduan (1 Kolom) -->
+        <!-- Download Template Per Kelas & Panduan (1 Kolom) -->
         <div class="space-y-4">
             
             <!-- Download Template Box -->
-            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-sm">
-                <h3 class="font-bold text-amber-950 text-sm flex items-center gap-2 mb-2">
-                    <i class="fa-solid fa-download text-amber-600"></i> Download Template Excel
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-sm space-y-3">
+                <h3 class="font-bold text-amber-950 text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-download text-amber-600"></i> Download Template Per Kelas
                 </h3>
-                <p class="text-xs text-amber-800 leading-relaxed mb-4">
-                    Belum punya formatnya? Unduh template resmi siap pakai yang sudah terisi kolom dan contoh datanya:
+                <p class="text-xs text-amber-800 leading-relaxed">
+                    Pilih kelas di bawah ini untuk mengunduh file Excel yang <strong>sudah berisi daftar nama siswa kelas tersebut</strong>. Guru tinggal isi poinnya saja!
                 </p>
-                <div class="space-y-2">
-                    <a href="{{ route('guru.template.download', ['type' => 'prestasi']) }}" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold text-xs flex items-center justify-between transition">
-                        <span><i class="fa-solid fa-file-excel mr-1.5 text-emerald-600"></i> Template Prestasi</span>
-                        <i class="fa-solid fa-arrow-down text-slate-400"></i>
-                    </a>
-                    <a href="{{ route('guru.template.download', ['type' => 'pelanggaran']) }}" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-rose-50 border border-rose-300 text-rose-800 font-bold text-xs flex items-center justify-between transition">
-                        <span><i class="fa-solid fa-file-excel mr-1.5 text-rose-600"></i> Template Pelanggaran</span>
-                        <i class="fa-solid fa-arrow-down text-slate-400"></i>
-                    </a>
+
+                <div class="space-y-1.5 max-h-52 overflow-y-auto pr-1">
+                    @forelse($schoolClasses as $sc)
+                        <a href="{{ route('guru.template.download', ['class' => $sc->name]) }}"
+                           class="w-full py-2 px-3 rounded-xl bg-white hover:bg-emerald-50 border border-amber-200 hover:border-emerald-400 text-emerald-950 font-bold text-xs flex items-center justify-between transition">
+                            <span class="truncate"><i class="fa-solid fa-file-excel mr-1.5 text-emerald-600"></i> {{ $sc->name }}</span>
+                            <span class="text-[10px] text-slate-400 font-semibold shrink-0 ml-2">{{ $sc->students_count }} siswa <i class="fa-solid fa-arrow-down ml-1 text-emerald-700"></i></span>
+                        </a>
+                    @empty
+                        <a href="{{ route('guru.template.download') }}"
+                           class="w-full py-2 px-3 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold text-xs flex items-center justify-between transition">
+                            <span><i class="fa-solid fa-file-excel mr-1.5 text-emerald-600"></i> Template Umum (.xlsx)</span>
+                            <i class="fa-solid fa-arrow-down text-slate-400"></i>
+                        </a>
+                    @endforelse
                 </div>
             </div>
 
             <!-- Petunjuk Kolom Excel -->
             <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm text-xs space-y-3">
                 <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-                    <i class="fa-solid fa-circle-info text-blue-600"></i> Format Kolom di File Excel
+                    <i class="fa-solid fa-circle-info text-blue-600"></i> Susunan Kolom Excel
                 </h3>
-                <p class="text-slate-500 text-[11px]">Pastikan urutan baris pertama adalah judul kolom:</p>
-                
-                <ol class="space-y-2 text-slate-700 pl-4 list-decimal">
-                    <li><strong class="text-slate-900">Kolom A: NIS Siswa</strong> <br><span class="text-slate-400 text-[10px]">(Wajib, misal: 2026001)</span></li>
-                    <li><strong class="text-slate-900">Kolom B: Nama Siswa</strong> <br><span class="text-slate-400 text-[10px]">(Nama santri, misal: Ahmad Fatih)</span></li>
-                    <li><strong class="text-slate-900">Kolom C: Kelas</strong> <br><span class="text-slate-400 text-[10px]">(Misal: 7 SMP IT, 10 SMA IT, dll)</span></li>
-                    <li><strong class="text-slate-900">Kolom D: Judul Catatan</strong> <br><span class="text-slate-400 text-[10px]">(Wajib, misal: Juara 1 Tahfidz)</span></li>
-                    <li><strong class="text-slate-900">Kolom E: Poin</strong> <br><span class="text-slate-400 text-[10px]">(Wajib angka, misal: 50 atau 10)</span></li>
-                    <li><strong class="text-slate-900">Kolom F: Tanggal</strong> <br><span class="text-slate-400 text-[10px]">(Opsional: YYYY-MM-DD, kosong = hari ini)</span></li>
-                    <li><strong class="text-slate-900">Kolom G: Keterangan</strong> <br><span class="text-slate-400 text-[10px]">(Opsional rincian tambahan)</span></li>
+                <ol class="space-y-1.5 text-slate-700 pl-4 list-decimal">
+                    <li><strong class="text-slate-900">Kolom A: No</strong></li>
+                    <li><strong class="text-slate-900">Kolom B: Nama Siswa</strong> <span class="text-slate-400 text-[10px]">(Sesuai daftar Admin)</span></li>
+                    <li><strong class="text-slate-900">Kolom C: Kelas</strong> <span class="text-slate-400 text-[10px]">(Misal: X Al Farabi)</span></li>
+                    <li><strong class="text-emerald-700">Kolom D: Poin Prestasi</strong> <span class="text-slate-400 text-[10px]">(Isi angka jika ada)</span></li>
+                    <li><strong class="text-rose-700">Kolom E: Poin Pelanggaran</strong> <span class="text-slate-400 text-[10px]">(Isi angka jika ada)</span></li>
+                    <li><strong class="text-slate-900">Kolom F: Judul Catatan / Keterangan</strong></li>
+                    <li><strong class="text-slate-900">Kolom G: Tanggal</strong> <span class="text-slate-400 text-[10px]">(YYYY-MM-DD, kosong = hari ini)</span></li>
                 </ol>
-
-                <div class="p-2.5 rounded-xl bg-forest-50 border border-forest-200 text-forest-800 text-[11px] leading-relaxed">
-                    <i class="fa-solid fa-sparkles text-gold-500 mr-1"></i>
-                    <strong>Fitur Pintar:</strong> Jika terdapat siswa baru yang belum terdaftar di database, sistem akan <strong>otomatis mendaftarkan</strong> siswa tersebut ke kelas yang bersangkutan!
+                <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] leading-relaxed">
+                    <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>
+                    Baris siswa yang kolom <strong>Poin Prestasi</strong> &amp; <strong>Poin Pelanggaran</strong>-nya kosong akan otomatis dilewati.
                 </div>
             </div>
 
@@ -199,48 +195,48 @@
     <!-- Preview Contoh Format Tabel Excel -->
     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 overflow-hidden">
         <h3 class="font-bold text-slate-800 text-sm mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-table-cells text-emerald-600"></i> Contoh Tampilan Isi File Excel (Lengkap dengan Nama &amp; Kelas)
+            <i class="fa-solid fa-table-cells text-emerald-600"></i> Contoh Tampilan File Excel (2 Kolom Poin: Prestasi &amp; Pelanggaran)
         </h3>
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border border-slate-200">
                 <thead class="bg-slate-100 text-slate-700 font-bold">
                     <tr>
-                        <th class="p-2.5 border border-slate-200 bg-emerald-50 text-emerald-900 whitespace-nowrap">A (NIS)</th>
-                        <th class="p-2.5 border border-slate-200 bg-emerald-50 text-emerald-900 whitespace-nowrap">B (Nama Siswa)</th>
-                        <th class="p-2.5 border border-slate-200 bg-emerald-50 text-emerald-900 whitespace-nowrap">C (Kelas)</th>
-                        <th class="p-2.5 border border-slate-200 bg-emerald-50 text-emerald-900 whitespace-nowrap">D (Prestasi / Catatan)</th>
-                        <th class="p-2.5 border border-slate-200 bg-emerald-50 text-emerald-900 whitespace-nowrap">E (Poin)</th>
-                        <th class="p-2.5 border border-slate-200 bg-emerald-50 text-emerald-900 whitespace-nowrap">F (Tanggal)</th>
-                        <th class="p-2.5 border border-slate-200 bg-emerald-50 text-emerald-900 whitespace-nowrap">G (Keterangan)</th>
+                        <th class="p-2.5 border border-slate-200 bg-emerald-50 text-emerald-900 whitespace-nowrap">No</th>
+                        <th class="p-2.5 border border-slate-200 bg-emerald-50 text-emerald-900 whitespace-nowrap">Nama Siswa</th>
+                        <th class="p-2.5 border border-slate-200 bg-emerald-50 text-emerald-900 whitespace-nowrap">Kelas</th>
+                        <th class="p-2.5 border border-slate-200 bg-emerald-100 text-emerald-900 whitespace-nowrap">Poin Prestasi</th>
+                        <th class="p-2.5 border border-slate-200 bg-rose-100 text-rose-900 whitespace-nowrap">Poin Pelanggaran</th>
+                        <th class="p-2.5 border border-slate-200 bg-emerald-50 text-emerald-900 whitespace-nowrap">Judul Catatan / Keterangan</th>
+                        <th class="p-2.5 border border-slate-200 bg-emerald-50 text-emerald-900 whitespace-nowrap">Tanggal</th>
                     </tr>
                 </thead>
                 <tbody class="text-slate-600">
                     <tr>
-                        <td class="p-2.5 border border-slate-200 font-mono font-bold text-emerald-800">2026001</td>
-                        <td class="p-2.5 border border-slate-200 font-bold text-slate-800">Ahmad Fatih Pratama</td>
-                        <td class="p-2.5 border border-slate-200"><span class="bg-slate-100 px-2 py-0.5 rounded font-semibold text-slate-700">7 SMP IT</span></td>
+                        <td class="p-2.5 border border-slate-200 font-mono text-center">1</td>
+                        <td class="p-2.5 border border-slate-200 font-bold text-slate-800">Abdurrahman Azzaki</td>
+                        <td class="p-2.5 border border-slate-200"><span class="bg-slate-100 px-2 py-0.5 rounded font-semibold text-slate-700">X Al Farabi</span></td>
+                        <td class="p-2.5 border border-slate-200 font-black text-emerald-700 text-center">50</td>
+                        <td class="p-2.5 border border-slate-200 text-center text-slate-300">-</td>
                         <td class="p-2.5 border border-slate-200">Juara 1 Lomba MTQ Tingkat Kota</td>
-                        <td class="p-2.5 border border-slate-200 font-black text-emerald-700">+50</td>
                         <td class="p-2.5 border border-slate-200 font-mono">{{ now()->format('Y-m-d') }}</td>
-                        <td class="p-2.5 border border-slate-200">Perwakilan SIT Izzuddin Palembang</td>
                     </tr>
                     <tr>
-                        <td class="p-2.5 border border-slate-200 font-mono font-bold text-emerald-800">2026002</td>
-                        <td class="p-2.5 border border-slate-200 font-bold text-slate-800">Fathimah Azzahra</td>
-                        <td class="p-2.5 border border-slate-200"><span class="bg-slate-100 px-2 py-0.5 rounded font-semibold text-slate-700">8 SMP IT</span></td>
-                        <td class="p-2.5 border border-slate-200">Hafalan Al-Quran Juz 30 Mutqin</td>
-                        <td class="p-2.5 border border-slate-200 font-black text-emerald-700">+50</td>
-                        <td class="p-2.5 border border-slate-200 font-mono">{{ now()->format('Y-m-d') }}</td>
-                        <td class="p-2.5 border border-slate-200">Ujian tasmi sekali duduk nilai A</td>
-                    </tr>
-                    <tr>
-                        <td class="p-2.5 border border-slate-200 font-mono font-bold text-rose-800">2026005</td>
-                        <td class="p-2.5 border border-slate-200 font-bold text-slate-800">Muhammad Ziyad</td>
-                        <td class="p-2.5 border border-slate-200"><span class="bg-slate-100 px-2 py-0.5 rounded font-semibold text-slate-700">10 SMA IT</span></td>
+                        <td class="p-2.5 border border-slate-200 font-mono text-center">2</td>
+                        <td class="p-2.5 border border-slate-200 font-bold text-slate-800">Farhan Ilyas</td>
+                        <td class="p-2.5 border border-slate-200"><span class="bg-slate-100 px-2 py-0.5 rounded font-semibold text-slate-700">X Al Farabi</span></td>
+                        <td class="p-2.5 border border-slate-200 text-center text-slate-300">-</td>
+                        <td class="p-2.5 border border-slate-200 font-black text-rose-700 text-center">10</td>
                         <td class="p-2.5 border border-slate-200">Terlambat Masuk Jam Pertama</td>
-                        <td class="p-2.5 border border-slate-200 font-black text-rose-700">10</td>
                         <td class="p-2.5 border border-slate-200 font-mono">{{ now()->format('Y-m-d') }}</td>
-                        <td class="p-2.5 border border-slate-200">Terlambat 15 menit</td>
+                    </tr>
+                    <tr>
+                        <td class="p-2.5 border border-slate-200 font-mono text-center">3</td>
+                        <td class="p-2.5 border border-slate-200 font-bold text-slate-800">Farras Hilmiansyah</td>
+                        <td class="p-2.5 border border-slate-200"><span class="bg-slate-100 px-2 py-0.5 rounded font-semibold text-slate-700">X Al Farabi</span></td>
+                        <td class="p-2.5 border border-slate-200 text-center text-slate-300">-</td>
+                        <td class="p-2.5 border border-slate-200 text-center text-slate-300">-</td>
+                        <td class="p-2.5 border border-slate-200 text-slate-400 italic">(Kosong = dilewati otomatis)</td>
+                        <td class="p-2.5 border border-slate-200 font-mono">{{ now()->format('Y-m-d') }}</td>
                     </tr>
                 </tbody>
             </table>
@@ -263,28 +259,6 @@
         const btnRemove = document.getElementById('btn-remove-file');
         const dragError = document.getElementById('drag-error');
 
-        // Radio Tipe Poin switch styling
-        const radioPrestasi = document.querySelector('input[name="type"][value="prestasi"]');
-        const radioPelanggaran = document.querySelector('input[name="type"][value="pelanggaran"]');
-        const labelPrestasi = document.getElementById('label-prestasi');
-        const labelPelanggaran = document.getElementById('label-pelanggaran');
-
-        function updateRadioStyles() {
-            if (radioPrestasi && radioPrestasi.checked) {
-                labelPrestasi.className = 'cursor-pointer border-2 border-emerald-500 bg-emerald-50/60 rounded-xl p-3 flex items-center gap-3 transition';
-                labelPelanggaran.className = 'cursor-pointer border-2 border-slate-200 rounded-xl p-3 flex items-center gap-3 transition hover:bg-slate-50';
-            } else if (radioPelanggaran && radioPelanggaran.checked) {
-                labelPrestasi.className = 'cursor-pointer border-2 border-slate-200 rounded-xl p-3 flex items-center gap-3 transition hover:bg-slate-50';
-                labelPelanggaran.className = 'cursor-pointer border-2 border-rose-500 bg-rose-50/60 rounded-xl p-3 flex items-center gap-3 transition';
-            }
-        }
-
-        if (radioPrestasi && radioPelanggaran) {
-            radioPrestasi.addEventListener('change', updateRadioStyles);
-            radioPelanggaran.addEventListener('change', updateRadioStyles);
-        }
-
-        // Format ukuran file (Bytes -> KB / MB)
         function formatBytes(bytes, decimals = 1) {
             if (bytes === 0) return '0 Bytes';
             const k = 1024;
@@ -294,7 +268,6 @@
             return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
         }
 
-        // Tampilkan file terpilih di UI
         function displaySelectedFile(file) {
             if (!file) return;
 
@@ -317,7 +290,6 @@
             dropzone.classList.add('border-emerald-500', 'bg-emerald-50/20');
         }
 
-        // Reset pilihan file
         function resetFileSelection() {
             fileInput.value = '';
             idleState.classList.remove('hidden');
@@ -326,7 +298,6 @@
             dropzone.classList.remove('border-emerald-500', 'bg-emerald-50/20');
         }
 
-        // Klik pada dropzone untuk trigger dialog pilih file
         dropzone.addEventListener('click', function (e) {
             if (e.target === btnRemove || btnRemove.contains(e.target)) {
                 e.stopPropagation();
@@ -336,14 +307,12 @@
             fileInput.click();
         });
 
-        // Event listener saat file dipilih melalui dialog browser
         fileInput.addEventListener('change', function () {
             if (this.files && this.files.length > 0) {
                 displaySelectedFile(this.files[0]);
             }
         });
 
-        // Cegah perilaku default browser untuk Drag & Drop pada seluruh window
         ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
             window.addEventListener(eventName, function (e) {
                 e.preventDefault();
@@ -351,7 +320,6 @@
             }, false);
         });
 
-        // Drag & Drop Handling pada Dropzone
         let dragCounter = 0;
 
         dropzone.addEventListener('dragenter', function (e) {
@@ -397,13 +365,11 @@
                     return;
                 }
 
-                // Masukkan file yang di-drop ke input file element via DataTransfer
                 try {
                     const dataTransferObj = new DataTransfer();
                     dataTransferObj.items.add(droppedFile);
                     fileInput.files = dataTransferObj.files;
                 } catch (err) {
-                    // Fallback jika browser versi lama
                     fileInput.files = files;
                 }
 

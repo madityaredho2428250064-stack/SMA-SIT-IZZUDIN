@@ -176,11 +176,6 @@
                                       {{ request()->routeIs('admin.teachers.*') ? 'nav-link-active text-white' : 'text-green-100 hover:bg-white/10 hover:text-white' }}">
                                 <i class="fa-solid fa-chalkboard-user mr-1 text-xs"></i> Guru
                             </a>
-                            <a href="{{ route('admin.categories.index') }}"
-                               class="px-3 py-1.5 rounded-lg text-[13px] font-semibold transition-all
-                                      {{ request()->routeIs('admin.categories.*') ? 'nav-link-active text-white' : 'text-green-100 hover:bg-white/10 hover:text-white' }}">
-                                <i class="fa-solid fa-tags mr-1 text-xs"></i> Kategori
-                            </a>
                         @endif
 
                         @if(Auth::user()->isGuru())

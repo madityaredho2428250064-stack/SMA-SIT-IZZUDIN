@@ -13,17 +13,44 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-            <a href="{{ route('guru.upload.index') }}" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow-sm transition flex items-center gap-1.5">
+            @if($class)
+                <a href="{{ route('guru.template.download', ['class' => $class]) }}" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold text-xs shadow-xs transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i> Template {{ $class }}
+                </a>
+            @endif
+            <a href="{{ route('guru.upload.index', $class ? ['class' => $class] : []) }}" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow-sm transition flex items-center gap-1.5">
                 <i class="fa-solid fa-file-excel"></i> Upload Excel
             </a>
-            <a href="{{ route('guru.points.create', ['type' => 'prestasi']) }}" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5">
-                <i class="fa-solid fa-plus"></i> + Prestasi
-            </a>
-            <a href="{{ route('guru.points.create', ['type' => 'pelanggaran']) }}" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5">
-                <i class="fa-solid fa-plus"></i> + Pelanggaran
+            <a href="{{ route('guru.points.create', $class ? ['class' => $class] : []) }}" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5">
+                <i class="fa-solid fa-table"></i> + Input Langsung
             </a>
         </div>
     </div>
+
+    @if($class && $classStudents->isNotEmpty())
+        <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                <div>
+                    <h2 class="text-sm font-black text-emerald-950">Daftar Siswa Kelas {{ $class }} ({{ $classStudents->count() }} Siswa)</h2>
+                    @if($selectedClassInfo?->homeroom_teacher)
+                        <p class="text-[11px] text-slate-500">Wali Kelas: {{ $selectedClassInfo->homeroom_teacher }}</p>
+                    @endif
+                </div>
+                <span class="text-[11px] text-slate-400">Klik nama siswa untuk melihat rincian poinnya</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 max-h-60 overflow-y-auto pr-1">
+                @foreach($classStudents as $cs)
+                    <a href="{{ route('display.student', $cs->id) }}" class="border border-slate-200 hover:border-emerald-400 rounded-xl px-3 py-2 flex items-center justify-between gap-2 bg-slate-50/70 hover:bg-emerald-50/30 transition text-xs">
+                        <span class="font-bold text-slate-800 truncate">{{ $loop->iteration }}. {{ $cs->name }}</span>
+                        <span class="flex items-center gap-1 shrink-0 text-[10px] font-extrabold">
+                            <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">+{{ $cs->total_prestasi ?? 0 }}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800">-{{ $cs->total_pelanggaran ?? 0 }}</span>
+                        </span>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    @endif
 
     <!-- Filter & Search Bar -->
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row items-center justify-between gap-3">

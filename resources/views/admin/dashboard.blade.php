@@ -38,7 +38,7 @@
                 </div>
                 <h1 class="text-2xl md:text-3xl font-black text-white tracking-tight">Panel Kontrol SIT Izzuddin Palembang</h1>
                 <p class="text-sm text-green-100 mt-1.5">
-                    Kelola data santri, dewan asatidz/guru, master kategori, dan rekapitulasi poin prestasi &amp; ketertiban.
+                    Kelola data santri, dewan asatidz/guru, serta rekapitulasi poin prestasi &amp; ketertiban berbasis Excel.
                 </p>
             </div>
 
@@ -49,8 +49,8 @@
                     <i class="fa-solid fa-file-arrow-down"></i> Unduh Rekap Laporan
                 </button>
                 <a href="{{ route('admin.students.index') }}"
-                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-md transition-all">
-                    <i class="fa-solid fa-user-plus"></i> Kelola Santri/Siswa
+                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-sm shadow-md transition-all">
+                    <i class="fa-solid fa-school"></i> Kelas &amp; Siswa (Excel)
                 </a>
                 <a href="{{ route('admin.teachers.index') }}"
                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/20 transition-all">
